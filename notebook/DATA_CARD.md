@@ -1,24 +1,3 @@
-| Dominio | train | validation | test |
-|---|---|---|---|
-| calendar | 1664 | 269 | 394 |
-| play | 1354 | 243 | 370 |
-| qa | 1176 | 209 | 283 |
-| email | 944 | 156 | 268 |
-| iot | 676 | 101 | 176 |
-| general | 630 | 115 | 180 |
-| transport | 561 | 104 | 120 |
-| weather | 527 | 113 | 134 |
-| lists | 524 | 106 | 135 |
-| news | 498 | 81 | 119 |
-| recommendation | 423 | 67 | 92 |
-| social | 390 | 66 | 106 |
-| alarm | 384 | 61 | 91 |
-| datetime | 353 | 60 | 85 |
-| music | 324 | 53 | 77 |
-| audio | 267 | 26 | 49 |
-| takeaway | 252 | 43 | 56 |
-| cooking | 211 | 42 | 71 |
-| **Total** | 11158 | 1915 | 2806 |
 # Data card · EnrutaIA
 
 ## 1. Descripción
@@ -46,7 +25,27 @@ Implementado en `src/limpieza.py` y cubierto por `tests/test_limpieza.py`. Regla
 **Verificación:** `python -m src.verificar_datos` comprueba las huellas md5, la ausencia de fugas y duplicados, y los 18 dominios por split. También se ejecuta como prueba (`tests/test_datos.py`).
 
 ## 4. Contenido
-[pega aquí la tabla de dominios del paso 3.1]
+| Dominio | train | validation | test |
+|---|---|---|---|
+| calendar | 1664 | 269 | 394 |
+| play | 1354 | 243 | 370 |
+| qa | 1176 | 209 | 283 |
+| email | 944 | 156 | 268 |
+| iot | 676 | 101 | 176 |
+| general | 630 | 115 | 180 |
+| transport | 561 | 104 | 120 |
+| weather | 527 | 113 | 134 |
+| lists | 524 | 106 | 135 |
+| news | 498 | 81 | 119 |
+| recommendation | 423 | 67 | 92 |
+| social | 390 | 66 | 106 |
+| alarm | 384 | 61 | 91 |
+| datetime | 353 | 60 | 85 |
+| music | 324 | 53 | 77 |
+| audio | 267 | 26 | 49 |
+| takeaway | 252 | 43 | 56 |
+| cooking | 211 | 42 | 71 |
+| **Total** | 11158 | 1915 | 2806 |
 
 - Desbalance en train: 8x entre el dominio más y el menos frecuente; mínimo 211 ejemplos por dominio.
 - Textos cortos: mediana de 7 palabras; percentil 99 = 19 palabras.
