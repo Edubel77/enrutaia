@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# MLflow (se regenera con python -m src.registrar_mlflow)
+mlflow.db
+mlruns/
