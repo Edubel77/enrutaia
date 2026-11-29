@@ -94,8 +94,17 @@ Modelo NLI `MoritzLaurer/mDeBERTa-v3-base-mnli-xnli`, plantilla "Esta solicitud 
 - El zero-shot es **frágil**: cambiar solo las palabras de las etiquetas duplica el macro-F1 (+0.217), y el sesgo cambia de clase (de transport a recommendation y social).
 - Sin ejemplos, no aprende la frontera entre general y qa. **Conclusión:** la Semana 3 hará fine-tuning de un modelo preentrenado.
 - 
+## Comparación de baselines (Entrega 2)
+| ID | Modelo | ¿Usa ejemplos de EnrutaIA? | macro-F1 validación |
+|---|---|---|---|
+| E0 | TF-IDF palabras 1-2 + caracteres 2-5 + regresión logística | Sí | **0.8725** (determinista) |
+| E1 | Keras: Embedding(64) + promedio + softmax | Sí | 0.8732 ± 0.0019 (3 semillas) |
+| E2 | Zero-shot NLI (mDeBERTa), etiquetas cortas | No | 0.4357 |
+E0 y E1 empatan técnicamente; E2 muestra que sin ejemplos no basta. Todos los runs están registrados en MLflow (`results/mlflow_runs.csv`). La documentación de los datos está en `DATA_CARD.md`.
+
 ## Cómo reproducir
-1. Abrir en Colab `notebooks/D5_lab_1_5_keras_texto.ipynb` y ejecutar todo.
-2. Los datos se descargan de `data/limpio/` y se verifica su md5 antes de usarlos.
-3. E0 debe dar macro-F1 = 0.8725 en validación; E1 ≈ 0.8732 ± 0.0019 (3 semillas).
-4. Instalar el modelo de español con `python -m spacy download es_core_news_sm` y ejecutar las pruebas con `python -m pytest tests/ -v` (15 pruebas: 9 de limpieza y 6 de preprocesamiento).
+1. `pip install -r requirements.txt` y `python -m spacy download es_core_news_sm`.
+2. Verificar los datos: `python -m src.verificar_datos` (huellas md5, fugas, duplicados y dominios).
+3. Ejecutar las pruebas: `python -m pytest tests/ -v` (19 pruebas; las 3 de tokenización necesitan conexión a Hugging Face).
+4. Registrar E0, E1 y E2 en MLflow: `python -m src.registrar_mlflow` (E0 se reentrena y debe dar macro-F1 = 0.8725).
+5. Los notebooks de cada día están en `notebooks/`.
