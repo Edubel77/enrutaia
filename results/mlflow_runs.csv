@@ -1,0 +1,5 @@
+runName,origen,val_macro_f1,val_accuracy
+E1_keras,importado,0.8732,0.8809
+E0_tfidf,entrenado_en_este_run,0.8725496024784485,0.8788511749347259
+E2_zeroshot_cortas,importado,0.4357,
+E2_zeroshot_largas,importado,0.2187,0.2533

@@ -1,0 +1,29 @@
+{
+  "modelo_base": "dccuchile/bert-base-spanish-wwm-uncased",
+  "commit_tokenizador": "d1c9c4565c9d6731e57ed7f027b802697bad861e",
+  "max_length": 32,
+  "truncation": true,
+  "padding": "max_length",
+  "datos_md5": {
+    "train": "cc0ff7796f8e1d1df56862a9f708d521",
+    "validation": "ba68845308293612e717aa7c1a55887c",
+    "test": "4aa30d7940052535f5646e420cf8cd48"
+  },
+  "por_split": {
+    "train": {
+      "textos": 11158,
+      "truncados": 7,
+      "tokens_max": 37
+    },
+    "validation": {
+      "textos": 1915,
+      "truncados": 0,
+      "tokens_max": 32
+    },
+    "test": {
+      "textos": 2806,
+      "truncados": 3,
+      "tokens_max": 73
+    }
+  }
+}
