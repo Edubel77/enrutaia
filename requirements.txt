@@ -9,3 +9,4 @@ transformers==5.22.1
 torch==2.14.1
 sentencepiece==0.2.2
 mlflow==3.18.0
+peft==0.21.2
