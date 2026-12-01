@@ -8,7 +8,8 @@ Clasificador de solicitudes en español que asigna cada texto a un área de aten
 - **Objetivo:** Clasificar en 18 dominios (área de atención); las 60 intenciones quedan como extensión opcional.
 - **Por qué:** datos limpios, etiquetados y en español; permite enfocar el tiempo en el modelo.
 - **Limitación:** son órdenes a un asistente virtual, no trámites ni PQRS reales.
-- ## Problema
+  
+## Problema
 Las solicitudes de usuarios llegan en texto libre y alguien debe asignarlas al área correcta, lo que retrasa la atención y produce errores de enrutamiento.
 **Pregunta del proyecto:** ¿un modelo adaptado con pocos recursos de cómputo clasifica estas solicitudes en 18 dominios mejor que un baseline clásico, y a qué costo?
 **Métrica principal:** macro-F1 en validación (todas las áreas pesan igual). El test se evalúa una sola vez, al final de la Semana 3.
