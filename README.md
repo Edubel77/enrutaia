@@ -125,3 +125,14 @@ Modelo base `dccuchile/bert-base-spanish-wwm-uncased`, `max_length = 32`, semill
 - **general → qa** baja de 30 a 15 casos y el F1 de general sube de 0.605 a 0.670; qa → general sube de 9 a 11: la frontera entre ambos dominios es ambigua en los propios datos.
 - **Reproducibilidad:** la semilla debe fijarse **antes** de crear el modelo (la cabeza de clasificación y el pooler se inicializan al azar). Tras la corrección, dos ejecuciones de E4 dan 0.8897 y 0.8897.
 - El pooler de BETO no viene en el checkpoint (MISSING): congelarlo junto con el encoder perjudica a E3.
+### LoRA: E5 (Día 12)
+BETO congelado + adaptadores LoRA en `query` y `value` (lr 5e-4, 5 épocas), con **pooler y clasificador entrenables** (el pooler viene MISSING en el checkpoint).
+
+| ID | Estrategia | Entrenables | macro-F1 | Min | GPU | Guardado |
+|---|---|---|---|---|---|---|
+| E4 | Fine-tuning completo | 109,864,722 (100 %) | 0.8897 | 3.7 | 1.99 GB | 439 MB (calculado) |
+| E5 | LoRA r=8 | 899,346 (0.81 %) | 0.8807 | 2.0 | 0.99 GB | 3.6 MB |
+| E5 | LoRA r=16 | 1,194,258 (1.08 %) | 0.8854 | 1.9 | 1.0 GB | 4.8 MB |
+
+- LoRA queda cerca de E4 y por encima de E0, con la mitad de tiempo y memoria y ~91 veces menos disco. Con una sola semilla, las diferencias entre E4, r=8 y r=16 están dentro de la variación por inicialización: se confirmará con 3 semillas.
+- **Nota para reproducir en Colab:** desinstalar `torchao` (`pip uninstall -y torchao`) antes de usar PEFT; la versión preinstalada es incompatible.
