@@ -1,0 +1,18 @@
+{
+  "experimento": "E3_beto_congelado",
+  "modelo_base": "dccuchile/bert-base-spanish-wwm-uncased",
+  "commit_tokenizador": "d1c9c4565c9d6731e57ed7f027b802697bad861e",
+  "congelar_encoder": true,
+  "entrenar_pooler": false,
+  "learning_rate": 0.001,
+  "epocas": 5,
+  "semilla": 42,
+  "batch": 32,
+  "max_length": 32,
+  "parametros_entrenables": 13842,
+  "parametros_totales": 109864722,
+  "val_macro_f1": 0.7175,
+  "val_accuracy": 0.7347,
+  "minutos_entrenamiento": 1.6,
+  "memoria_gpu_max_gb": 0.51
+}
