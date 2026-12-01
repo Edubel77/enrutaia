@@ -109,3 +109,18 @@ E0 y E1 empatan técnicamente; E2 muestra que sin ejemplos no basta. Todos los r
 3. Ejecutar las pruebas: `python -m pytest tests/ -v` (19 pruebas; las 3 de tokenización necesitan conexión a Hugging Face).
 4. Registrar E0, E1 y E2 en MLflow: `python -m src.registrar_mlflow` (E0 se reentrena y debe dar macro-F1 = 0.8725).
 5. Los notebooks de cada día están en `notebooks/`.
+
+## Fine-tuning de BETO (Día 11)
+Modelo base `dccuchile/bert-base-spanish-wwm-uncased`, `max_length = 32`, semilla 42 (una ejecución; 3 semillas el Día 13).
+
+| ID | Estrategia | Parámetros entrenables | macro-F1 validación | Minutos (T4) | GPU |
+|---|---|---|---|---|---|
+| E0 | TF-IDF + regresión logística (referencia) | — | 0.8725 | < 1 (CPU) | — |
+| E3 | BETO congelado, solo clasificador | 13,842 (0.01 %) | 0.7175 | ~1.5 | 0.51 GB |
+| E3b | BETO congelado, pooler + clasificador | 604,434 (0.55 %) | 0.7828 | ~1.5 | 0.51 GB |
+| **E4** | **Fine-tuning completo** (lr 3e-5, 4 épocas) | 109,864,722 (100 %) | **0.8897** | ~4 | 1.99 GB |
+
+- E4 supera a E0 por +0.0172 en esta ejecución (pendiente de confirmar con 3 semillas).
+- **general → qa** baja de 30 a 15 casos y el F1 de general sube de 0.605 a 0.670; qa → general sube de 9 a 11: la frontera entre ambos dominios es ambigua en los propios datos.
+- **Reproducibilidad:** la semilla debe fijarse **antes** de crear el modelo (la cabeza de clasificación y el pooler se inicializan al azar). Tras la corrección, dos ejecuciones de E4 dan 0.8897 y 0.8897.
+- El pooler de BETO no viene en el checkpoint (MISSING): congelarlo junto con el encoder perjudica a E3.
