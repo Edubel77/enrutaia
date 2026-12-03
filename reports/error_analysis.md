@@ -18,13 +18,14 @@ Muestra al azar con semilla fija (`reports/errores_test_muestra.csv`), clasifica
 
 | Causa | Cantidad | Ejemplo |
 |---|---|---|
-| Ambigüedad real | 7 | "quiero comer algo picante" (takeaway o cooking) |
-| Etiqueta dudosa | 5 | "el tiempo estuvo mal hoy" (etiquetado general; parece weather) |
+| Ambigüedad real | 8 | "quiero comer algo picante" (takeaway o cooking) |
+| Etiqueta dudosa | 6 | "pon mi playlist en modo aleatorio" (real play; casi idéntica a una frase de train etiquetada music) |
 | Falta de contexto | 4 | "¿hay algún concierto próximo de" (texto cortado) |
-| Error del modelo | 4 | "lista de adjustes" (menciona "lista" y el modelo predijo qa) |
+| Error del modelo | 2 | "lista de adjustes" (menciona "lista" y el modelo predijo qa) |
 
 ## Conclusiones
-- Solo 4 de los 20 errores (20 %) son fallos claros del modelo; el resto son casos ambiguos, mal etiquetados o incompletos, donde una persona tampoco acertaría con seguridad.
+- Solo 2 de los 20 errores (10 %) son fallos claros del modelo; el resto son casos ambiguos, mal etiquetados o incompletos, donde una persona tampoco acertaría con seguridad.
 - **general** sigue siendo el dominio más difícil: sus fronteras con qa y calendar son difusas en los propios datos.
+- Errores con confianza alta revelan inconsistencias de etiquetado: en train, "aleatorio" aparece en music (15) y en play (11) con frases casi idénticas (p. ej. "pon la playlist en modo aleatorio" → music). El error #14 ("pon mi playlist en modo aleatorio", real play, predicho music con 0.93) repite una frase de train etiquetada como music.
 - Para mejorar sustancialmente harían falta mejores datos (revisión de etiquetas, guías de anotación más claras), más que un modelo más grande.
 - La clasificación de causas es subjetiva: otra persona podría ubicar algunos errores en otra categoría.
