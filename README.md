@@ -136,3 +136,24 @@ BETO congelado + adaptadores LoRA en `query` y `value` (lr 5e-4, 5 épocas), con
 
 - LoRA queda cerca de E4 y por encima de E0, con la mitad de tiempo y memoria y ~91 veces menos disco. Con una sola semilla, las diferencias entre E4, r=8 y r=16 están dentro de la variación por inicialización: se confirmará con 3 semillas.
 - **Nota para reproducir en Colab:** desinstalar `torchao` (`pip uninstall -y torchao`) antes de usar PEFT; la versión preinstalada es incompatible.
+## Evaluación final (Día 13)
+**Criterio prerregistrado** (fijado antes de correr las semillas): E4 se elige solo si media(E4) − media(E5-r16) > 2 × máx(desviación).
+
+| Modelo | macro-F1 validación (semillas 42, 123, 2024) | vs E0 |
+|---|---|---|
+| E4 · fine-tuning completo | 0.8891 ± 0.0020 | +0.0166 |
+| E5-r16 · LoRA | 0.8830 ± 0.0027 | +0.0105 |
+| E0 · TF-IDF | 0.8725 (determinista) | — |
+
+Diferencia E4 − E5-r16 = 0.0061 > umbral 0.0054 → **modelo final: E4** (margen estrecho; se respeta el criterio).
+
+**Única evaluación en test** (2806 textos, `results/evaluacion_test.json`):
+
+| Modelo | macro-F1 validación | **macro-F1 test** |
+|---|---|---|
+| **E4 (final, semilla 42)** | 0.8897 | **0.8877** |
+| E0 | 0.8725 | 0.8654 |
+
+La ventaja de E4 sobre E0 se confirma en test (+0.0223). Análisis de errores en `reports/error_analysis.md`: solo 2 de 20 errores de una muestra son fallos claros del modelo.
+
+**Modelo publicado:** [Edubel/enrutaia-beto-e4](https://huggingface.co/Edubel/enrutaia-beto-e4) · revisión fijada en `results/modelo_final.json`.
