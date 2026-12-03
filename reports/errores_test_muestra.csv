@@ -1,0 +1,21 @@
+text,dominio,predicho,confianza
+quiero comer algo picante,takeaway,cooking,0.95
+conseguir marcas,weather,general,0.6
+quiero saber mas sobre la feria de este fin de semana,general,calendar,0.65
+hola lo que compré de alguien ya no funciona,social,general,0.94
+comparar en personas,qa,general,0.82
+puedes darme la programación del cine,calendar,recommendation,0.95
+el tiempo estuvo mal hoy,general,weather,0.99
+donde esta la biblioteca publica,transport,qa,0.99
+puntuaciones de béisbol,general,qa,0.95
+busca más canciones de la malú,play,music,0.68
+que hay en la radio ahora,music,play,0.88
+hay algún concierto próximo de,music,recommendation,0.99
+que conduce mejor el calor ollas con fondo de cobre o hierro fundido,cooking,general,0.88
+pon mi playlist en modo aleatorio por favor,play,music,0.93
+cuáles son las búsquedas principales en google hoy,general,news,0.88
+que hace la celebridad,qa,general,0.71
+dame algunos buenos sonidos,play,music,0.53
+lista de adjustes,lists,qa,0.75
+quiero entradas para el concierto agotado el sábado por la noche,general,recommendation,0.53
+aleatorias canciones de coldplay,play,music,0.95
