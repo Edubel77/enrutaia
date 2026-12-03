@@ -1,0 +1,36 @@
+{
+  "semillas": [
+    42,
+    123,
+    2024
+  ],
+  "resumen": {
+    "E4": {
+      "por_semilla": [
+        0.8897,
+        0.8868,
+        0.8907
+      ],
+      "media": 0.8891,
+      "desv": 0.002,
+      "minutos_media": 2.4,
+      "gpu_gb_media": 1.99
+    },
+    "E5_r16": {
+      "por_semilla": [
+        0.8854,
+        0.88,
+        0.8835
+      ],
+      "media": 0.883,
+      "desv": 0.0027,
+      "minutos_media": 1.9,
+      "gpu_gb_media": 1.0
+    }
+  },
+  "E0": 0.8725,
+  "criterio": "E4 si media(E4) - media(E5_r16) > 2 * max(desv); si no, E5_r16",
+  "diferencia": 0.0061,
+  "umbral": 0.0054,
+  "elegido": "E4"
+}

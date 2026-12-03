@@ -1,0 +1,7 @@
+{
+  "repo_id": "Edubel/enrutaia-beto-e4",
+  "revision": "44de249a4b73af0db16e77329bc589c2ea9fa22d",
+  "experimento": "E4_final_s42",
+  "val_macro_f1": 0.8897,
+  "test_macro_f1": 0.8877
+}

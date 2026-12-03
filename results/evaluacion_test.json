@@ -1,0 +1,15 @@
+{
+  "md5_test": "4aa30d7940052535f5646e420cf8cd48",
+  "n_test": 2806,
+  "E4_final": {
+    "test_macro_f1": 0.8877,
+    "test_accuracy": 0.8952,
+    "val_macro_f1": 0.8897
+  },
+  "E0": {
+    "test_macro_f1": 0.8654,
+    "test_accuracy": 0.8699,
+    "val_macro_f1": 0.8725
+  },
+  "diferencia_test_E4_menos_E0": 0.0223
+}

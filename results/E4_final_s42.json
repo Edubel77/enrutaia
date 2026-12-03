@@ -1,0 +1,18 @@
+{
+  "experimento": "E4_final_s42",
+  "modelo_base": "dccuchile/bert-base-spanish-wwm-uncased",
+  "commit_tokenizador": "d1c9c4565c9d6731e57ed7f027b802697bad861e",
+  "lora_r": null,
+  "modulos_extra": null,
+  "learning_rate": 3e-05,
+  "epocas": 4,
+  "semilla": 42,
+  "batch": 32,
+  "max_length": 32,
+  "parametros_entrenables": 109864722,
+  "parametros_totales": 109864722,
+  "val_macro_f1": 0.8897,
+  "val_accuracy": 0.8971,
+  "minutos_entrenamiento": 3.0,
+  "memoria_gpu_max_gb": 1.99
+}
