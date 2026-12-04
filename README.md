@@ -157,3 +157,30 @@ Diferencia E4 − E5-r16 = 0.0061 > umbral 0.0054 → **modelo final: E4** (marg
 La ventaja de E4 sobre E0 se confirma en test (+0.0223). Análisis de errores en `reports/error_analysis.md`: solo 2 de 20 errores de una muestra son fallos claros del modelo.
 
 **Modelo publicado:** [Edubel/enrutaia-beto-e4](https://huggingface.co/Edubel/enrutaia-beto-e4) · revisión fijada en `results/modelo_final.json`.
+## API (Día 14)
+Servicio FastAPI que carga el modelo final **una vez** al arrancar, desde Hugging Face y con la revisión fijada en `results/modelo_final.json`.
+
+| Endpoint | Método | Descripción |
+|---|---|---|
+| `/health` | GET | Estado del servicio y si el modelo está cargado |
+| `/model-info` | GET | Modelo, revisión exacta, métricas y dominios |
+| `/predict` | POST | `{"text": "..."}` → dominio, probabilidad y top 3 |
+
+**Ejecutar en local:**
+```bash
+pip install -r requirements.txt
+uvicorn app.main:app --port 8000
+```
+Documentación interactiva en `http://localhost:8000/docs`.
+
+**Ejemplo:**
+```bash
+curl -X POST localhost:8000/predict -H "Content-Type: application/json" -d '{"text": "enciende las luces de la sala"}'
+# {"dominio":"iot","probabilidad":0.9949,"top3":[...],"revision_modelo":"44de249a…"}
+```
+
+**Errores:** 422 si el texto está vacío, solo tiene espacios, supera 500 caracteres o falta el campo `text`; 503 si el modelo no está disponible (la API sigue viva).
+
+**Pruebas:** `tests/test_api.py` (11 pruebas con un clasificador falso, sin descargar el modelo).
+
+**Latencia** (200 peticiones secuenciales, CPU de Colab, `results/latencia_api.json`): p50 = 91.8 ms · p95 = 243.9 ms · máx = 450.4 ms. No se midieron peticiones simultáneas.
