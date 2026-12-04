@@ -5,8 +5,11 @@ from src.text_clean import lematizar
 
 @pytest.fixture(scope="module")
 def nlp():
-    """Carga el modelo de spaCy UNA sola vez para todas las pruebas del archivo."""
-    return spacy.load("es_core_news_sm")
+    """Carga el modelo de spaCy una vez; si no está instalado, omite las pruebas con un aviso claro."""
+    try:
+        return spacy.load("es_core_news_sm")
+    except OSError:
+        pytest.skip("Falta el modelo es_core_news_sm: python -m spacy download es_core_news_sm")
 
 
 def test_lleva_plurales_a_singular(nlp):
