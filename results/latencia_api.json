@@ -1,0 +1,7 @@
+{
+  "peticiones": 200,
+  "p50_ms": 91.8,
+  "p95_ms": 243.9,
+  "max_ms": 450.4,
+  "hardware": "CPU de Google Colab (sin GPU)"
+}
