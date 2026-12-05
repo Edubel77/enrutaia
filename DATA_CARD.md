@@ -67,3 +67,4 @@ Implementado en `src/limpieza.py` y cubierto por `tests/test_limpieza.py`. Regla
 - **Uso previsto:** entrenar y evaluar clasificadores de dominio para pedidos a un asistente virtual en español.
 - **Limitaciones:** son órdenes a un asistente, **no** trámites ni PQRS reales; español de España (`es-ES`); una sola etiqueta por texto; textos muy cortos.
 - **Uso no previsto:** clasificar PQRS reales de entidades colombianas sin validar antes con datos de ese contexto.
+- **Licencia:** CC BY 4.0 (Creative Commons Attribution 4.0 International), © Amazon.com Inc. o sus afiliadas, según la ficha oficial `AmazonScience/massive` en Hugging Face y el archivo LICENSE incluido con los datos. La copia de `mteb` figura como Apache-2.0, pero se adopta la licencia de la fuente original. El código del repositorio `alexa/massive` usa Apache 2.0, que no aplica a los datos. Uso permitido con atribución; este proyecto cita a Amazon como autor.
