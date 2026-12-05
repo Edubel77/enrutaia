@@ -6,7 +6,7 @@ Textos cortos en español con pedidos de usuarios a un asistente virtual, etique
 ## 2. Origen y licencia
 - **Fuente:** Amazon MASSIVE, subconjunto en español (`es-ES`), tomado de la copia `mteb/amazon_massive_intent` (config `es`) en Hugging Face.
 - **Etiqueta usada:** el dominio, derivado de la intención original (texto antes del primer `_`, p. ej. `alarm_set` → `alarm`). Las 60 intenciones originales se agrupan en 18 dominios.
-- **Licencia:** la copia de `mteb` figura en Hugging Face con licencia Apache-2.0. *Pendiente: verificar la licencia del dataset original MASSIVE en su repositorio oficial.*
+- **Licencia:** CC BY 4.0 (Creative Commons Attribution 4.0 International), © Amazon.com Inc. o sus afiliadas, según la ficha oficial `AmazonScience/massive` en Hugging Face y el archivo LICENSE incluido con los datos. La copia de `mteb` figura como Apache-2.0, pero se adopta la licencia de la fuente original. El código del repositorio `alexa/massive` usa Apache 2.0, que no aplica a los datos. Uso permitido con atribución; este proyecto cita a Amazon como autor.
 
 ## 3. Proceso de limpieza
 Implementado en `src/limpieza.py` y cubierto por `tests/test_limpieza.py`. Reglas, en orden:
@@ -67,4 +67,4 @@ Implementado en `src/limpieza.py` y cubierto por `tests/test_limpieza.py`. Regla
 - **Uso previsto:** entrenar y evaluar clasificadores de dominio para pedidos a un asistente virtual en español.
 - **Limitaciones:** son órdenes a un asistente, **no** trámites ni PQRS reales; español de España (`es-ES`); una sola etiqueta por texto; textos muy cortos.
 - **Uso no previsto:** clasificar PQRS reales de entidades colombianas sin validar antes con datos de ese contexto.
-- **Licencia:** CC BY 4.0 (Creative Commons Attribution 4.0 International), © Amazon.com Inc. o sus afiliadas, según la ficha oficial `AmazonScience/massive` en Hugging Face y el archivo LICENSE incluido con los datos. La copia de `mteb` figura como Apache-2.0, pero se adopta la licencia de la fuente original. El código del repositorio `alexa/massive` usa Apache 2.0, que no aplica a los datos. Uso permitido con atribución; este proyecto cita a Amazon como autor.
+  
